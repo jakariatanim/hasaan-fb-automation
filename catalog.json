@@ -1,0 +1,188 @@
+{
+  "store_name": "Hasaan Bazaar",
+  "currency": "BDT",
+  "delivery": {
+    "inside_dhaka": 80,
+    "outside_dhaka": 150,
+    "free_delivery_min_order": null
+  },
+  "products": [
+    {
+      "id": "sundarban_honey",
+      "name_bn": "সুন্দরবনের খাঁটি মধু",
+      "name_en": "Sundarban Pure Honey",
+      "category": "মধু",
+      "description": "সরাসরি সুন্দরবন থেকে সংগৃহীত শতভাগ খাঁটি ও প্রাকৃতিক মধু।",
+      "variants": [
+        { "size": "500g", "price": 650 },
+        { "size": "1kg", "price": 1200 }
+      ]
+    },
+    {
+      "id": "blackseed_honey",
+      "name_bn": "কালোজিরা ফুলের মধু",
+      "name_en": "Black Seed Honey",
+      "category": "মধু",
+      "description": "রোগ প্রতিরোধ ক্ষমতা বাড়াতে সহায়ক খাঁটি কালোজিরা ফুলের মধু।",
+      "variants": [
+        { "size": "500g", "price": 750 },
+        { "size": "1kg", "price": 1400 }
+      ]
+    },
+    {
+      "id": "litchi_honey",
+      "name_bn": "লিচু ফুলের মধু",
+      "name_en": "Litchi Flower Honey",
+      "category": "মধু",
+      "description": "হালকা মিষ্টি ও সুগন্ধিযুক্ত খাঁটি লিচু ফুলের মধু, বাচ্চাদের খুব পছন্দের।",
+      "variants": [
+        { "size": "500g", "price": 550 },
+        { "size": "1kg", "price": 1050 }
+      ]
+    },
+    {
+      "id": "sidr_honey",
+      "name_bn": "কাশ্মীরি সিদর মধু",
+      "name_en": "Kashmiri Sidr Honey",
+      "category": "মধু",
+      "description": "প্রিমিয়াম মানের ঘন ও ঔষধি গুণসম্পন্ন কাশ্মীরি সিদর মধু।",
+      "variants": [
+        { "size": "500g", "price": 1150 },
+        { "size": "1kg", "price": 2200 }
+      ]
+    },
+    {
+      "id": "honey_nuts",
+      "name_bn": "হানি নাটস",
+      "name_en": "Honey Nuts",
+      "category": "মধু",
+      "description": "কাঠবাদাম, কাজুবাদাম, আখরোট ও খাঁটি মধুর পুষ্টিকর মিশ্রণ।",
+      "variants": [
+        { "size": "400g", "price": 680 },
+        { "size": "800g", "price": 1300 }
+      ]
+    },
+    {
+      "id": "gawa_ghee",
+      "name_bn": "দেশি দানাদার গাওয়া ঘি",
+      "name_en": "Pure Gawa Ghee",
+      "category": "ঘি ও তেল",
+      "description": "খাঁটি গরুর দুধ থেকে তৈরি ঘ্রাণযুক্ত দানাদার গাওয়া ঘি।",
+      "variants": [
+        { "size": "250g", "price": 450 },
+        { "size": "500g", "price": 850 },
+        { "size": "1kg", "price": 1650 }
+      ]
+    },
+    {
+      "id": "mustard_oil",
+      "name_bn": "কাঠের ঘানি ভাঙা সরিষার তেল",
+      "name_en": "Cold-Pressed Mustard Oil",
+      "category": "ঘি ও তেল",
+      "description": "কোনো কেমিক্যাল ছাড়া কাঠের ঘানিতে ভাঙা ঝাঁঝালো দেশি সরিষার তেল।",
+      "variants": [
+        { "size": "1L", "price": 340 },
+        { "size": "2L", "price": 660 },
+        { "size": "5L", "price": 1600 }
+      ]
+    },
+    {
+      "id": "blackseed_oil",
+      "name_bn": "খাঁটি কালোজিরার তেল",
+      "name_en": "Pure Black Seed Oil",
+      "category": "ঘি ও তেল",
+      "description": "কোল্ড-প্রেসড পদ্ধতিতে ভাঙানো শতভাগ খাঁটি কালোজিরার তেল।",
+      "variants": [
+        { "size": "100ml", "price": 260 },
+        { "size": "250ml", "price": 580 }
+      ]
+    },
+    {
+      "id": "coconut_oil",
+      "name_bn": "খাঁটি ভার্জিন নারকেল তেল",
+      "name_en": "Pure Virgin Coconut Oil",
+      "category": "ঘি ও তেল",
+      "description": "রান্না, ত্বক ও চুলের যত্নে ব্যবহারযোগ্য খাঁটি নারকেল তেল।",
+      "variants": [
+        { "size": "250ml", "price": 380 },
+        { "size": "500ml", "price": 720 }
+      ]
+    },
+    {
+      "id": "ajwa_dates",
+      "name_bn": "আসল আজওয়া খেজুর",
+      "name_en": "Ajwa Dates",
+      "category": "খেজুর ও বাদাম",
+      "description": "মদিনার বাছাই করা নরম ও সুস্বাদু আজওয়া খেজুর।",
+      "variants": [
+        { "size": "500g", "price": 750 },
+        { "size": "1kg", "price": 1450 }
+      ]
+    },
+    {
+      "id": "medjool_dates",
+      "name_bn": "জাম্বো মেডজুল খেজুর",
+      "name_en": "Jumbo Medjool Dates",
+      "category": "খেজুর ও বাদাম",
+      "description": "বড় সাইজের নরম, রসালো ও প্রিমিয়াম মেডজুল খেজুর।",
+      "variants": [
+        { "size": "500g", "price": 850 },
+        { "size": "1kg", "price": 1650 }
+      ]
+    },
+    {
+      "id": "sukkari_dates",
+      "name_bn": "সুক্কারি মুফাত্তাল খেজুর",
+      "name_en": "Sukkari Dates",
+      "category": "খেজুর ও বাদাম",
+      "description": "মুখে দিলেই গলে যায় এমন প্রাকৃতিক মিষ্টি সুক্কারি খেজুর।",
+      "variants": [
+        { "size": "500g", "price": 580 },
+        { "size": "1kg", "price": 1100 }
+      ]
+    },
+    {
+      "id": "chia_seeds",
+      "name_bn": "অর্গানিক চিয়া সিডস",
+      "name_en": "Organic Chia Seeds",
+      "category": "খেজুর ও বাদাম",
+      "description": "ওজন নিয়ন্ত্রণ ও প্রতিদিনের পুষ্টির জন্য পরিষ্কার বাছাই করা চিয়া সিডস।",
+      "variants": [
+        { "size": "250g", "price": 260 },
+        { "size": "500g", "price": 480 }
+      ]
+    },
+    {
+      "id": "mixed_nuts",
+      "name_bn": "প্রিমিয়াম মিক্সড বাদাম",
+      "name_en": "Premium Mixed Nuts",
+      "category": "খেজুর ও বাদাম",
+      "description": "কাঠবাদাম, কাজুবাদাম, পেস্তা ও আখরোটের রোস্টেড/প্রাকৃতিক মিশ্রণ।",
+      "variants": [
+        { "size": "250g", "price": 450 },
+        { "size": "500g", "price": 860 }
+      ]
+    },
+    {
+      "id": "pure_spices_combo",
+      "name_bn": "খাঁটি গুঁড়া মশলা (হলুদ, মরিচ, ধনিয়া, জিরা)",
+      "name_en": "Pure Spices",
+      "category": "মশলা ও আচার",
+      "description": "কোনো রঙ বা ভেজাল ছাড়া নিজস্ব তত্ত্বাবধানে ভাঙানো খাঁটি গুঁড়া মশলা।",
+      "variants": [
+        { "size": "200g", "price": 180 },
+        { "size": "500g", "price": 420 }
+      ]
+    },
+    {
+      "id": "homemade_achar",
+      "name_bn": "ঘরোয়া আম ও জলপাই আচার",
+      "name_en": "Homemade Achar",
+      "category": "মশলা ও আচার",
+      "description": "খাঁটি সরিষার তেলে তৈরি ঘরোয়া স্বাদের আম ও জলপাই আচার।",
+      "variants": [
+        { "size": "400g", "price": 320 }
+      ]
+    }
+  ]
+}
