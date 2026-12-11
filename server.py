@@ -12,6 +12,7 @@ from urllib.parse import parse_qs, urlparse
 from agents.comment_agent import handle_comment_event, poll_recent_comments
 from agents.config import FB_APP_SECRET, FB_PAGE_ID, FB_VERIFY_TOKEN
 from agents.sales_agent import handle_messenger_event
+from agents.storage import save_notification_token
 from agents.telegram_bot import poll_telegram_commands
 
 
@@ -69,6 +70,13 @@ class MetaWebhookHandler(BaseHTTPRequestHandler):
         print(f"[WEBHOOK] object={payload.get('object')} entries={len(payload.get('entry', []))}", flush=True)
         for entry in payload.get("entry", []):
             for msg_ev in entry.get("messaging", []):
+                optin = msg_ev.get("optin", {})
+                notif_token = optin.get("notification_messages_token")
+                optin_sender = msg_ev.get("sender", {}).get("id")
+                if notif_token and optin_sender:
+                    save_notification_token(optin_sender, notif_token)
+                    print(f"[OPTIN] Saved notification_token for {optin_sender}", flush=True)
+                    continue
                 msg_obj = msg_ev.get("message", {})
                 mid = msg_obj.get("mid")
                 if mid:
