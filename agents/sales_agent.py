@@ -15,7 +15,7 @@ from agents.config import (
     STORE_URL,
     STORE_WHATSAPP,
 )
-from agents.meta_client import send_messenger_message
+from agents.meta_client import send_messenger_message, send_recurring_optin
 from agents.storage import get_recent_chat, record_inquiry, save_chat_turn, save_order
 from agents.telegram_notifier import notify_telegram
 
@@ -147,6 +147,11 @@ def _execute_tool(psid: str, name: str, args: dict) -> dict:
                     f"Total: {quote['total']} BDT"
                 ),
             )
+            if psid.isdigit():
+                try:
+                    send_recurring_optin(psid)
+                except Exception as exc:
+                    print(f"[RECURRING_OPTIN_SKIP] {exc}", flush=True)
         return {**quote, **res}
     if name == "escalate_to_human":
         notify_telegram("HUMAN HANDOFF", "কাস্টমার হ্যান্ডঅফ প্রয়োজন", f"PSID: {psid}\nReason: {args.get('reason')}")

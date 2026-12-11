@@ -108,6 +108,42 @@ def send_messenger_message(recipient_psid: str, text: str) -> dict:
     return resp.json()
 
 
+def send_recurring_optin(recipient_psid: str) -> dict:
+    """Send a Recurring Notification Opt-in card after order confirmation."""
+    token = _require_token()
+    url = f"{BASE_GRAPH_URL}/{FB_PAGE_ID}/messages"
+    payload = {
+        "recipient": {"id": recipient_psid},
+        "message": {
+            "attachment": {
+                "type": "template",
+                "payload": {
+                    "template_type": "notification_messages",
+                    "title": "পরবর্তী অর্ডারে বিশেষ ছাড় ও নতুন পণ্যের আপডেট পেতে নিচে ক্লিক করুন",
+                    "notification_messages_frequency": "MONTHLY",
+                    "notification_messages_reoptin": "ENABLED",
+                },
+            }
+        },
+    }
+    resp = requests.post(url, params={"access_token": token}, json=payload, timeout=30)
+    resp.raise_for_status()
+    return resp.json()
+
+
+def send_recurring_message(notification_token: str, text: str) -> dict:
+    """Send a follow-up message using a saved Recurring Notification token."""
+    token = _require_token()
+    url = f"{BASE_GRAPH_URL}/{FB_PAGE_ID}/messages"
+    payload = {
+        "recipient": {"notification_messages_token": notification_token},
+        "message": {"text": text},
+    }
+    resp = requests.post(url, params={"access_token": token}, json=payload, timeout=30)
+    resp.raise_for_status()
+    return resp.json()
+
+
 def send_private_reply_to_comment(comment_id: str, text: str) -> dict:
     """Send a private Messenger DM triggered by a Page post comment."""
     token = _require_token()
@@ -122,5 +158,41 @@ def send_private_reply_to_comment(comment_id: str, text: str) -> dict:
         json=payload,
         timeout=30,
     )
+    resp.raise_for_status()
+    return resp.json()
+
+
+def send_recurring_optin(recipient_psid: str) -> dict:
+    """Send a Recurring Notification Opt-in card after order confirmation."""
+    token = _require_token()
+    url = f"{BASE_GRAPH_URL}/{FB_PAGE_ID}/messages"
+    payload = {
+        "recipient": {"id": recipient_psid},
+        "message": {
+            "attachment": {
+                "type": "template",
+                "payload": {
+                    "template_type": "notification_messages",
+                    "title": "পরবর্তী অর্ডারে বিশেষ ছাড় ও নতুন পণ্যের আপডেট পেতে নিচে ক্লিক করুন",
+                    "notification_messages_frequency": "MONTHLY",
+                    "notification_messages_reoptin": "ENABLED",
+                },
+            }
+        },
+    }
+    resp = requests.post(url, params={"access_token": token}, json=payload, timeout=30)
+    resp.raise_for_status()
+    return resp.json()
+
+
+def send_recurring_message(notification_token: str, text: str) -> dict:
+    """Send a follow-up message using a saved Recurring Notification token."""
+    token = _require_token()
+    url = f"{BASE_GRAPH_URL}/{FB_PAGE_ID}/messages"
+    payload = {
+        "recipient": {"notification_messages_token": notification_token},
+        "message": {"text": text},
+    }
+    resp = requests.post(url, params={"access_token": token}, json=payload, timeout=30)
     resp.raise_for_status()
     return resp.json()

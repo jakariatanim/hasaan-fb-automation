@@ -23,10 +23,15 @@ def get_conn() -> sqlite3.Connection:
             followup_sent INTEGER DEFAULT 0,
             review_asked INTEGER DEFAULT 0,
             reorder_reminded INTEGER DEFAULT 0,
-            ordered_at TEXT
+            ordered_at TEXT,
+            notification_token TEXT
         )
         """
     )
+    try:
+        conn.execute("ALTER TABLE customers ADD COLUMN notification_token TEXT")
+    except sqlite3.OperationalError:
+        pass
     conn.execute(
         """
         CREATE TABLE IF NOT EXISTS chat_history (
@@ -94,6 +99,15 @@ def mark_comment_processed(comment_id: str, status: str) -> None:
         conn.execute(
             "INSERT OR IGNORE INTO processed_comments (comment_id, status, processed_at) VALUES (?, ?, ?)",
             (comment_id, status, _now_iso()),
+        )
+
+
+def save_notification_token(psid: str, token: str) -> None:
+    with get_conn() as conn:
+        conn.execute(
+            "INSERT INTO customers(psid, last_interaction_at, notification_token) VALUES (?, ?, ?) "
+            "ON CONFLICT(psid) DO UPDATE SET notification_token = excluded.notification_token",
+            (psid, _now_iso(), token),
         )
 
 

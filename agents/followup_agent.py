@@ -4,7 +4,7 @@ import argparse
 from datetime import datetime, timedelta, timezone
 
 from agents.config import STORE_URL, STORE_WHATSAPP
-from agents.meta_client import send_messenger_message
+from agents.meta_client import send_messenger_message, send_recurring_message
 from agents.storage import get_conn
 
 
@@ -43,7 +43,11 @@ def run_followups(dry_run: bool = False) -> dict:
                         "পণ্যটি কেমন লেগেছে তা জানালে আমরা খুব খুশি হব।"
                     )
                     if not dry_run:
-                        send_messenger_message(psid, msg)
+                        notif_token = row["notification_token"] if "notification_token" in row.keys() else None
+                        if notif_token:
+                            send_recurring_message(notif_token, msg)
+                        else:
+                            send_messenger_message(psid, msg)
                         conn.execute("UPDATE customers SET review_asked = 1 WHERE psid = ?", (psid,))
                     counts["review_request"] += 1
 
@@ -53,7 +57,11 @@ def run_followups(dry_run: bool = False) -> dict:
                         f"আবার প্রয়োজন হলে সহজেই অর্ডার করতে পারেন: {STORE_URL} অথবা হোয়াটসঅ্যাপ: {STORE_WHATSAPP}"
                     )
                     if not dry_run:
-                        send_messenger_message(psid, msg)
+                        notif_token = row["notification_token"] if "notification_token" in row.keys() else None
+                        if notif_token:
+                            send_recurring_message(notif_token, msg)
+                        else:
+                            send_messenger_message(psid, msg)
                         conn.execute("UPDATE customers SET reorder_reminded = 1 WHERE psid = ?", (psid,))
                     counts["reorder_reminder"] += 1
 
