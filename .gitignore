@@ -1,0 +1,9 @@
+__pycache__/
+*.py[cod]
+.env
+.dev.vars
+token.json
+credentials.json
+*.pem
+*.key
+.DS_Store
